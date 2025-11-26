@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+<title>Weekend Check</title>
+<style>
+    body { 
+        font-family: 'Inter', sans-serif; 
+        padding: 1rem;
+        margin: 0;
+        background: #f4f4f7;
+        color: #222;
+        overflow-x: hidden;
+    }
+    input, button, p, h3, #image-grid, #button-wrapper { 
+        transition: opacity 0.5s ease, transform 0.5s ease;
+        box-sizing: border-box;
+    }
+    input { 
+        display: block; 
+        margin-bottom: 1rem; 
+        padding: 0.75rem; 
+        border-radius: 10px;
+        border: 1px solid #ccc;
+        width: 100%;
+        max-width: 100%;
+    }
+    input:focus {
+        outline: none;
+        border-color: #6366f1;
+        box-shadow: 0 0 0 2px #c7d2fe;
+    }
+    button { 
+        padding: 0.75rem 1.5rem; 
+        border-radius: 10px;
+        border: none;
+        background: #6366f1;
+        color: white;
+        cursor: pointer;
+        font-size: 1rem;
+        width: 100%;
+        max-width: 100%;
+        margin-bottom: 1rem;
+    }
+    button:hover {
+        background: #4f46e5;
+    }
+    #result {
+        position: fixed; /* fixed istället för absolute för bättre respons på scroll */
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%) scale(0);
+        opacity: 0;
+        z-index: 1000;
+        
+        width: 90vw;       /* mer responsivt */
+        max-width: 600px;  /* begränsa bredd på stora skärmar */
+        padding: 2rem;
+        text-align: center;
+        
+        font-size: 2.5rem;
+        font-weight: 700;
+        color: #4f46e5; /* modernare lila/blå ton */
+        
+        background: rgba(255, 255, 255, 0.8); /* glas-effekt */
+        backdrop-filter: blur(12px);          /* glasmorphism */
+        border-radius: 1rem;
+        box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+        
+        transition: transform 0.5s cubic-bezier(0.25, 1, 0.5, 1), 
+                    opacity 0.5s ease-in-out;
+    }
+
+    /* Exempel på "show"-klass för att animera in elementet */
+    #result.show {
+        transform: translate(-50%, -50%) scale(1);
+        opacity: 1;
+    }
+    @keyframes splash {
+        0% { transform: translate(-50%, -50%) scale(0); opacity: 0; }
+        50% { transform: translate(-50%, -50%) scale(1.15); opacity: 1; }
+        100% { transform: translate(-50%, -50%) scale(1); opacity: 1; }
+    }
+    #image-grid {
+        display: none;
+        margin-top: 1rem;
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 10px;
+    }
+    #image-grid img {
+        width: 100%;
+        height: auto;
+        cursor: pointer;
+        border-radius: 12px;
+        transition: 0.25s;
+    }
+    #image-grid img:hover {
+        transform: scale(1.03);
+    }
+    #fullscreen {
+        display: none;
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100vw;
+        height: 100vh;
+        background: rgba(0,0,0,0.9);
+        justify-content: center;
+        align-items: center;
+        z-index: 200;
+        overflow: hidden;
+    }
+    #fullscreen img {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+    }
+    #close-fullscreen {
+        position: absolute;
+        top: 20px;
+        right: 20px;
+        background: rgba(0,0,0,0.5);
+        padding: 0.4rem 0.7rem;
+        border-radius: 8px;
+        border: none;
+        font-size: 2rem;
+        color: rgb(223, 223, 223);
+        cursor: pointer;
+        z-index: 201;
+        width: 56px;
+        height: 56px;
+    }
+    #close-fullscreen:hover {
+        background: rgba(255,255,255,0.25);
+    }
+    @media (max-width: 600px) {
+        #image-grid {
+            grid-template-columns: 1fr;
+            gap: 8px;
+        }
+        button, input {
+            width: 100%;
+        }
+    }
+
+    #kaka {
+        margin-top: 0;
+    }
+
+    #kaka2 {
+        margin-bottom: 2px;
+    }
+
+    #kaka3 {
+        font-style: italic;
+    }
+</style>
+</head>
+<body>
+<h1>Vart ska vi?</h1>
+<h3>Instruktioner</h3>
+<p>Baserat på bilderna nedan ska du lista ut vart vi ska åka. Bilderna presenteras inte i rätt ordning. Svaret till det första fältet baseras på två av bilderna.</p>
+<p>Svaret till det andra fältet baseras på en bild, och svaret till det tredje fältet hittar du genom att kombinera tre bilder.</p>
+<p id="kaka3">Observera att ledtrådarna i bilderna kan vara på svenska och engelska</p>
+
+<input id="f1" placeholder="Första fältet" />
+<input id="f2" placeholder="Andra fältet" />
+<input id="f3" placeholder="Tredje fältet" />
+
+<div id="button-wrapper">
+    <button onclick="checkValues()">Kontrollera</button>
+</div>
+
+<div id="result">
+    <p id="kaka2">Vi ska till Helsingfors</p>
+    <p id="kaka">28-30/11</p>
+    <p>Vi flyger imorgon!</p>
+</div>
+
+<div id="image-grid">
+    <img src="12d0cc3c-afbc-409d-81dc-55fe2e026f71.png" />
+    <img src="85d0fc3a-f902-4c86-a9ec-06ee4d7cf67c.png" />
+    <img src="d36ee88d-7362-4275-b2c6-1652b9d4be6a.png" />
+    <img src="ecd6bbce-41ea-4f6c-a468-4c92880e3c5e.png" />
+    <img src="f73ad46c-edfa-424f-976d-661d18daf724.png" />
+    <img src="spz060spz060spz0.png" />
+</div>
+
+<div id="fullscreen">
+    <button id="close-fullscreen">✕</button>
+    <img id="fullscreen-img" />
+</div>
+
+<script>
+function checkValues() {
+    const v1 = document.getElementById('f1').value;
+    const v2 = document.getElementById('f2').value;
+    const v3 = document.getElementById('f3').value;
+    const result = document.getElementById('result');
+
+    if (v1.toLowerCase() === 'weekend' && v2.toLowerCase() === 'i' && v3.toLowerCase() === 'helsingfors') {
+        document.querySelectorAll('body > *:not(#result)').forEach(el => el.style.display = 'none');
+        result.classList.add('show');
+        document.getElementById('image-grid').style.display = 'grid';
+    }
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+    const fullscreen = document.getElementById('fullscreen');
+    const fullscreenImg = document.getElementById('fullscreen-img');
+
+    document.querySelectorAll('#image-grid img').forEach(img => {
+        img.addEventListener('click', () => {
+            fullscreenImg.src = img.src;
+            fullscreen.style.display = 'flex';
+        });
+    });
+
+    document.getElementById('close-fullscreen').addEventListener('click', () => {
+        fullscreen.style.display = 'none';
+    });
+
+    fullscreen.addEventListener('click', (e) => {
+        if(e.target === fullscreen) fullscreen.style.display = 'none';
+    });
+});
+</script>
+</body>
+</html>
