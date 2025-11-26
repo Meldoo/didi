@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-<title>Weekend Check</title>
+<title>Dianas gåta</title>
 <style>
     body { 
         font-family: 'Inter', sans-serif; 
@@ -59,9 +59,9 @@
         padding: 2rem;
         text-align: center;
         
-        font-size: 2.5rem;
+        /* font-size: 2.5rem; */
         font-weight: 700;
-        color: #4f46e5; /* modernare lila/blå ton */
+        color: #09046e; /* modernare lila/blå ton */
         
         background: rgba(255, 255, 255, 0.8); /* glas-effekt */
         backdrop-filter: blur(12px);          /* glasmorphism */
@@ -155,20 +155,47 @@
 
     #kaka2 {
         margin-bottom: 2px;
+        font-size: 2.25rem;
     }
 
     #kaka3 {
         font-style: italic;
     }
+
+    #kakatop {
+        margin-bottom: 0px;
+        font-size: 2.5em;
+        margin-top: 10px;
+    }
+
+    #kakabelow {
+        margin-top: 5px;
+    }
+
+    h3 {
+        margin-bottom: 0px;
+    }
+
+    #ptop {
+        margin-top: 4px;
+    }
+
+    h4 {
+        margin-bottom: 0;
+    }
+
 </style>
 </head>
 <body>
-<h1>Vart ska vi?</h1>
+<h1 id="kakatop">Hej Diana! </h1>
+<h1 id="kakabelow">Vart ska vi i helgen?</h1>
 <h3>Instruktioner</h3>
-<p>Baserat på bilderna nedan ska du lista ut vart vi ska åka. Bilderna presenteras inte i rätt ordning. Svaret till det första fältet baseras på två av bilderna.</p>
-<p>Svaret till det andra fältet baseras på en bild, och svaret till det tredje fältet hittar du genom att kombinera tre bilder.</p>
-<p id="kaka3">Observera att ledtrådarna i bilderna kan vara på svenska och engelska</p>
+<p id="ptop">Baserat på bilderna nedan ska du lista ut vart vi ska åka. Du ska med andra ord titta på bilderna och försöka komma fram till vilket ord eller del av ett ord som bilden symboliserar och sedan skriva ditt svar i respektive textfält nedan.</p>
+<p>Exempel: Låt oss säga att det endast fanns ett textfält och två bilder där den ena bilden var på en kaka och den andra bilden på en banan. Då skulle rätt svar vara kunna vara "banakaka". Du skulle då ha skrivit "banankaka" i textfältet och tryckt på knappen kontrollera.</p>
+<p>Du får lite hjälp för att komma igång: Svaret till det första textfältet hittar du genom att kombinera ledtrådarna från två bilder.</p>
+<p id="kaka3">Observera att ledtrådarna i bilderna kan vara på svenska och engelska. En bild används bara som ledtråd till ett textfält.</p>
 
+<h4>Ange dina svar här</h4>
 <input id="f1" placeholder="Första fältet" />
 <input id="f2" placeholder="Andra fältet" />
 <input id="f3" placeholder="Tredje fältet" />
@@ -178,9 +205,9 @@
 </div>
 
 <div id="result">
-    <p id="kaka2">Vi ska till Helsingfors</p>
-    <p id="kaka">28-30/11</p>
-    <p>Vi flyger imorgon!</p>
+    <p id="kaka2">Du har gissat rätt!</p>
+    <p>Vi flyger till Helsingfors imorgon vid lunchtid och är hemma igen på söndag kl. 16.</p>
+    <p>Mer detaljera får du av Markus senare idag.</p>
 </div>
 
 <div id="image-grid">
